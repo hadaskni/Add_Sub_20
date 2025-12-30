@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>חשבון עם חיות - לומדים וקונים</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -15,18 +15,31 @@
             align-items: center;
             justify-content: center;
             overflow-x: hidden;
+            padding: 1rem;
         }
         .screen { display: none; }
         .screen.active { display: block; }
         
         .card {
             background: rgba(255, 255, 255, 0.95);
-            border-radius: 2.5rem;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
-            border: 8px solid white;
-            min-height: 550px;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.1);
+            border: 4px solid white;
+            min-height: 70vh;
             display: flex;
             flex-direction: column;
+            width: 100%;
+            max-width: 100%;
+            padding: 1rem;
+        }
+        
+        @media (min-width: 768px) {
+            .card {
+                border-radius: 2.5rem;
+                border: 8px solid white;
+                min-height: 550px;
+                padding: 2rem;
+            }
         }
 
         .option-btn {
@@ -104,100 +117,100 @@
         }
     </style>
 </head>
-<body class="p-4">
+<body>
 
-    <div class="max-w-xl w-full">
+    <div class="max-w-xl w-full mx-auto relative">
         <!-- Top Bar -->
-        <div class="fixed top-4 left-4 right-4 z-50 flex justify-between items-start pointer-events-none">
+        <div class="fixed top-2 left-2 right-2 z-50 flex justify-between items-start pointer-events-none px-1">
             <!-- Left: Wallet & Meters -->
-            <div class="flex flex-col gap-2 pointer-events-auto">
-                <div class="bg-white/90 backdrop-blur px-4 py-2 rounded-full border-2 border-yellow-400 shadow-lg flex items-center gap-2 w-fit">
-                    <span class="text-xl">💰</span>
-                    <span id="total-wallet" class="font-black text-yellow-700 text-xl">0</span>
+            <div class="flex flex-col gap-1 pointer-events-auto">
+                <div class="bg-white/90 backdrop-blur px-3 py-1 rounded-full border-2 border-yellow-400 shadow-lg flex items-center gap-2 w-fit transform scale-90 origin-top-left md:scale-100">
+                    <span class="text-lg">💰</span>
+                    <span id="total-wallet" class="font-black text-yellow-700 text-lg">0</span>
                 </div>
-                <div class="flex flex-col gap-2">
-                    <div class="bg-white/90 backdrop-blur px-3 py-1.5 rounded-2xl border-2 border-red-100 shadow-md flex flex-col gap-1 w-32">
-                        <div class="flex justify-between items-center text-[10px] font-bold text-red-600">
-                            <span>מד שובע</span>
+                <div class="flex flex-col gap-1 transform scale-90 origin-top-left md:scale-100">
+                    <div class="bg-white/90 backdrop-blur px-2 py-1 rounded-xl border-2 border-red-100 shadow-md flex flex-col gap-0.5 w-24">
+                        <div class="flex justify-between items-center text-[8px] font-bold text-red-600">
+                            <span>שובע</span>
                             <span>🍎</span>
                         </div>
-                        <div class="h-2 bg-slate-200 rounded-full overflow-hidden">
+                        <div class="h-1.5 bg-slate-200 rounded-full overflow-hidden">
                             <div id="hunger-meter" class="meter-fill h-full bg-red-500" style="width: 10%"></div>
                         </div>
-                        <div id="hunger-val" class="text-[9px] text-center text-red-800 font-mono leading-none">10/100</div>
+                        <div id="hunger-val" class="text-[8px] text-center text-red-800 font-mono leading-none">10/100</div>
                     </div>
-                    <div class="bg-white/90 backdrop-blur px-3 py-1.5 rounded-2xl border-2 border-pink-100 shadow-md flex flex-col gap-1 w-32">
-                        <div class="flex justify-between items-center text-[10px] font-bold text-pink-600">
-                            <span>מד רגשות</span>
+                    <div class="bg-white/90 backdrop-blur px-2 py-1 rounded-xl border-2 border-pink-100 shadow-md flex flex-col gap-0.5 w-24">
+                        <div class="flex justify-between items-center text-[8px] font-bold text-pink-600">
+                            <span>רגשות</span>
                             <span>❤️</span>
                         </div>
-                        <div class="h-2 bg-slate-200 rounded-full overflow-hidden">
+                        <div class="h-1.5 bg-slate-200 rounded-full overflow-hidden">
                             <div id="happiness-meter" class="meter-fill h-full bg-pink-500" style="width: 10%"></div>
                         </div>
-                        <div id="happiness-val" class="text-[9px] text-center text-pink-800 font-mono leading-none">10/100</div>
+                        <div id="happiness-val" class="text-[8px] text-center text-pink-800 font-mono leading-none">10/100</div>
                     </div>
                 </div>
             </div>
 
             <!-- Right: Navigation -->
-            <div class="flex gap-2 pointer-events-auto">
-                <button onclick="goToShop()" class="control-btn p-3 rounded-full text-slate-600 hover:text-purple-600 hover:border-purple-200" title="חנות החיות">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <div class="flex gap-1.5 pointer-events-auto">
+                <button onclick="goToShop()" class="control-btn p-2 rounded-full text-slate-600 hover:text-purple-600 hover:border-purple-200" title="חנות החיות">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                     </svg>
                 </button>
-                <button onclick="goToSettings()" class="control-btn p-3 rounded-full text-slate-600 hover:text-blue-600 hover:border-blue-200" title="הגדרות תרגול">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <button onclick="goToSettings()" class="control-btn p-2 rounded-full text-slate-600 hover:text-blue-600 hover:border-blue-200" title="הגדרות תרגול">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                     </svg>
                 </button>
-                <button onclick="goToHome()" class="control-btn p-3 rounded-full text-slate-600 hover:text-emerald-600 hover:border-emerald-200" title="חזרה למסך הראשי">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <button onclick="goToHome()" class="control-btn p-2 rounded-full text-slate-600 hover:text-emerald-600 hover:border-emerald-200" title="חזרה למסך הראשי">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
                     </svg>
                 </button>
             </div>
         </div>
 
-        <div class="card p-8 text-center relative mt-24">
+        <div class="card text-center relative mt-20 md:mt-24 mx-auto">
             
             <!-- Screen: Animal Select (Initial) -->
             <div id="screen-animal" class="screen active w-full">
-                <h2 class="text-3xl font-black text-slate-800 mb-8 mt-4">בחר חבר לדרך!</h2>
-                <div class="grid grid-cols-3 gap-4">
-                    <button onclick="selectAnimal('dog')" class="option-btn bg-blue-50 hover:bg-blue-100 p-6 rounded-3xl border-2 border-blue-200">
-                        <span class="text-6xl block mb-2">🐶</span>
-                        <span class="font-bold text-blue-600">כלבלב</span>
+                <h2 class="text-2xl md:text-3xl font-black text-slate-800 mb-6 mt-2 text-center">בחר חבר לדרך!</h2>
+                <div class="grid grid-cols-3 gap-3 md:gap-4">
+                    <button onclick="selectAnimal('dog')" class="option-btn bg-blue-50 hover:bg-blue-100 p-4 md:p-6 rounded-3xl border-2 border-blue-200">
+                        <span class="text-4xl md:text-6xl block mb-2">🐶</span>
+                        <span class="font-bold text-blue-600 text-sm md:text-base">כלבלב</span>
                     </button>
-                    <button onclick="selectAnimal('cat')" class="option-btn bg-pink-50 hover:bg-pink-100 p-6 rounded-3xl border-2 border-pink-200">
-                        <span class="text-6xl block mb-2">🐱</span>
-                        <span class="font-bold text-pink-600">חתלתול</span>
+                    <button onclick="selectAnimal('cat')" class="option-btn bg-pink-50 hover:bg-pink-100 p-4 md:p-6 rounded-3xl border-2 border-pink-200">
+                        <span class="text-4xl md:text-6xl block mb-2">🐱</span>
+                        <span class="font-bold text-pink-600 text-sm md:text-base">חתלתול</span>
                     </button>
-                    <button onclick="selectAnimal('rabbit')" class="option-btn bg-emerald-50 hover:bg-emerald-100 p-6 rounded-3xl border-2 border-emerald-200">
-                        <span class="text-6xl block mb-2">🐰</span>
-                        <span class="font-bold text-emerald-600">ארנב</span>
+                    <button onclick="selectAnimal('rabbit')" class="option-btn bg-emerald-50 hover:bg-emerald-100 p-4 md:p-6 rounded-3xl border-2 border-emerald-200">
+                        <span class="text-4xl md:text-6xl block mb-2">🐰</span>
+                        <span class="font-bold text-emerald-600 text-sm md:text-base">ארנב</span>
                     </button>
                 </div>
             </div>
 
-            <!-- New Screen: Lobby (My Pet Home) -->
+            <!-- Screen: Lobby -->
             <div id="screen-lobby" class="screen w-full">
-                <h2 class="text-3xl font-black text-slate-800 mb-2 mt-4">הבית שלי</h2>
-                <div class="flex flex-col items-center justify-center min-h-[300px]">
-                    <div id="lobby-animal-icon" class="h-48 w-48 flex items-center justify-center text-9xl transition-all mb-4"></div>
-                    <div id="lobby-mood-text" class="text-xl font-bold text-slate-500 bg-slate-100 px-4 py-1 rounded-full">מצב רוח: ...</div>
+                <h2 class="text-2xl md:text-3xl font-black text-slate-800 mb-2 mt-4 text-center">הבית שלי</h2>
+                <div class="flex flex-col items-center justify-center min-h-[250px] md:min-h-[300px]">
+                    <div id="lobby-animal-icon" class="h-40 w-40 md:h-48 md:w-48 flex items-center justify-center text-8xl md:text-9xl transition-all mb-4"></div>
+                    <div id="lobby-mood-text" class="text-lg md:text-xl font-bold text-slate-500 bg-slate-100 px-4 py-1 rounded-full text-center">מצב רוח: ...</div>
                 </div>
                 
-                <div class="grid grid-cols-1 gap-3 mt-4">
-                    <button onclick="goToSettings()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-4 rounded-2xl shadow-xl text-xl flex items-center justify-center gap-2">
+                <div class="grid grid-cols-1 gap-3 mt-4 w-full">
+                    <button onclick="goToSettings()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-4 rounded-2xl shadow-xl text-lg md:text-xl flex items-center justify-center gap-2">
                         <span>▶️</span> התחל תרגול
                     </button>
                     <div class="grid grid-cols-2 gap-3">
-                        <button onclick="openShop()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 rounded-2xl shadow-md">
+                        <button onclick="openShop()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 rounded-2xl shadow-md text-sm md:text-base">
                             🛍️ לחנות
                         </button>
-                        <button onclick="showScreen('screen-animal')" class="bg-slate-200 hover:bg-slate-300 text-slate-600 font-bold py-3 rounded-2xl shadow-md">
+                        <button onclick="showScreen('screen-animal')" class="bg-slate-200 hover:bg-slate-300 text-slate-600 font-bold py-3 rounded-2xl shadow-md text-sm md:text-base">
                             🔄 החלף חיה
                         </button>
                     </div>
@@ -205,21 +218,21 @@
             </div>
 
             <!-- Screen: Range Select -->
-            <div id="screen-range" class="screen w-full">
-                <button onclick="goBack('screen-lobby')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">➜ חזור</button>
-                <h2 class="text-3xl font-black text-slate-800 mb-8 mt-4">עד כמה נתרגל?</h2>
+            <div id="screen-range" class="screen w-full relative">
+                <button onclick="goBack('screen-lobby')" class="absolute top-0 right-0 text-slate-400 hover:text-slate-600 p-2 text-sm font-bold">➜ חזור</button>
+                <h2 class="text-2xl md:text-3xl font-black text-slate-800 mb-8 mt-8 text-center">עד כמה נתרגל?</h2>
                 <div class="grid grid-cols-2 gap-4">
-                    <button onclick="selectRange(10)" class="option-btn bg-amber-50 hover:bg-amber-100 p-10 rounded-3xl border-2 border-amber-200">
-                        <span class="text-5xl font-black text-amber-600">עד 10</span>
+                    <button onclick="selectRange(10)" class="option-btn bg-amber-50 hover:bg-amber-100 p-6 md:p-10 rounded-3xl border-2 border-amber-200">
+                        <span class="text-4xl md:text-5xl font-black text-amber-600">עד 10</span>
                     </button>
-                    <button onclick="selectRange(20)" class="option-btn bg-purple-50 hover:bg-purple-100 p-10 rounded-3xl border-2 border-purple-200">
-                        <span class="text-5xl font-black text-purple-600">עד 20</span>
+                    <button onclick="selectRange(20)" class="option-btn bg-purple-50 hover:bg-purple-100 p-6 md:p-10 rounded-3xl border-2 border-purple-200">
+                        <span class="text-4xl md:text-5xl font-black text-purple-600">עד 20</span>
                     </button>
                 </div>
                 <!-- Reset Area -->
-                <div class="mt-12">
-                    <button onclick="resetAllData()" class="flex items-center justify-center gap-2 mx-auto px-6 py-3 rounded-xl bg-red-50 text-red-500 hover:bg-red-100 transition-colors font-bold text-sm">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <div class="mt-12 text-center">
+                    <button onclick="resetAllData()" class="flex items-center justify-center gap-2 mx-auto px-6 py-3 rounded-xl bg-red-50 text-red-500 hover:bg-red-100 transition-colors font-bold text-xs md:text-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                         </svg>
                         איפוס משחק והתחלה מחדש
@@ -228,86 +241,91 @@
             </div>
 
             <!-- Screen: Factor Select -->
-            <div id="screen-factor" class="screen w-full">
-                <h2 class="text-2xl font-black text-slate-800 mb-6 mt-4">בחר מספר לתרגול:</h2>
-                <div id="factor-grid" class="grid grid-cols-5 gap-3 mb-4"></div>
+            <div id="screen-factor" class="screen w-full relative">
+                <button onclick="goBack('screen-range')" class="absolute top-0 right-0 text-slate-400 hover:text-slate-600 p-2 text-sm font-bold">➜ חזור</button>
+                <h2 class="text-2xl md:text-3xl font-black text-slate-800 mb-6 mt-8 text-center">בחר מספר לתרגול:</h2>
+                <div id="factor-grid" class="grid grid-cols-5 gap-2 md:gap-3 mb-4 place-content-center"></div>
             </div>
 
             <!-- Screen: Mode Select -->
-            <div id="screen-mode" class="screen w-full">
-                <h2 class="text-2xl font-black text-slate-800 mb-8 mt-4">מה נפתור היום?</h2>
+            <div id="screen-mode" class="screen w-full relative">
+                <button onclick="goBack('screen-factor')" class="absolute top-0 right-0 text-slate-400 hover:text-slate-600 p-2 text-sm font-bold">➜ חזור</button>
+                <h2 class="text-2xl md:text-3xl font-black text-slate-800 mb-8 mt-8 text-center">מה נפתור היום?</h2>
                 <div class="grid grid-cols-2 gap-4">
-                    <button onclick="selectMode('plus')" class="option-btn bg-white border-2 border-slate-200 p-6 rounded-3xl hover:bg-blue-50 font-bold text-xl">חיבור (+)</button>
-                    <button onclick="selectMode('minus')" class="option-btn bg-white border-2 border-slate-200 p-6 rounded-3xl hover:bg-red-50 font-bold text-xl">חיסור (-)</button>
-                    <button onclick="selectMode('mixed')" class="option-btn bg-white border-2 border-slate-200 p-6 rounded-3xl hover:bg-purple-50 font-bold text-xl">מעורב (+/-)</button>
-                    <button onclick="selectMode('missing')" class="option-btn bg-white border-2 border-slate-200 p-6 rounded-3xl hover:bg-orange-50 font-bold text-xl">נעלמים (□)</button>
+                    <button onclick="selectMode('plus')" class="option-btn bg-white border-2 border-slate-200 p-6 rounded-3xl hover:bg-blue-50 font-bold text-lg md:text-xl">חיבור (+)</button>
+                    <button onclick="selectMode('minus')" class="option-btn bg-white border-2 border-slate-200 p-6 rounded-3xl hover:bg-red-50 font-bold text-lg md:text-xl">חיסור (-)</button>
+                    <button onclick="selectMode('mixed')" class="option-btn bg-white border-2 border-slate-200 p-6 rounded-3xl hover:bg-purple-50 font-bold text-lg md:text-xl">מעורב (+/-)</button>
+                    <button onclick="selectMode('missing')" class="option-btn bg-white border-2 border-slate-200 p-6 rounded-3xl hover:bg-orange-50 font-bold text-lg md:text-xl">נעלמים (□)</button>
                 </div>
             </div>
 
             <!-- Screen: The Game -->
             <div id="screen-game" class="screen w-full">
-                <div class="flex flex-col items-center mb-6">
+                <div class="flex flex-col items-center mb-4 md:mb-6 w-full">
                     <div class="flex justify-between items-center w-full">
                         <!-- Icon container -->
                         <div class="flex flex-col items-center">
-                            <div id="game-animal-icon" class="h-24 w-24 flex items-center justify-center text-5xl"></div>
-                            <div id="game-mood-text" class="text-xs font-bold text-slate-500 mt-1">מצב רוח: עצוב</div>
+                            <div id="game-animal-icon" class="h-20 w-20 md:h-24 md:w-24 flex items-center justify-center text-5xl"></div>
+                            <div id="game-mood-text" class="text-[10px] md:text-xs font-bold text-slate-500 mt-1 text-center">מצב רוח: עצוב</div>
                         </div>
                         <div class="bg-yellow-100 px-4 py-2 rounded-full border-2 border-yellow-400 flex items-center gap-2">
                             <span class="text-xl">💰</span>
                             <span id="session-coins" class="font-bold text-yellow-700">0</span>
                         </div>
-                        <div id="progress-display" class="text-slate-400 font-bold text-sm">תרגיל 1/12</div>
+                        <div id="progress-display" class="text-slate-400 font-bold text-xs md:text-sm text-center">תרגיל 1/12</div>
                     </div>
                 </div>
 
-                <div class="bg-slate-50 rounded-[2rem] p-10 mb-8 border-4 border-dashed border-slate-200 relative overflow-visible">
+                <div class="bg-slate-50 rounded-[2rem] p-6 md:p-10 mb-6 md:mb-8 border-4 border-dashed border-slate-200 relative overflow-visible w-full flex justify-center items-center">
                     <div id="coin-emitter" class="absolute inset-0 flex items-center justify-center pointer-events-none z-50"></div>
-                    <div id="math-display" class="text-6xl font-black text-slate-800 ltr"></div>
+                    <div id="math-display" class="text-3xl sm:text-5xl md:text-6xl font-black text-slate-800 ltr whitespace-nowrap"></div>
                 </div>
 
-                <div id="answers-grid" class="grid grid-cols-2 gap-4 ltr"></div>
+                <div id="answers-grid" class="grid grid-cols-2 gap-3 md:gap-4 ltr w-full"></div>
             </div>
 
             <!-- Screen: Summary -->
             <div id="screen-summary" class="screen w-full">
-                <h2 id="summary-title" class="text-4xl font-black text-slate-800 mb-2 mt-4">סיימת!</h2>
-                <div id="summary-trophy" class="mb-8"></div>
+                <h2 id="summary-title" class="text-3xl md:text-4xl font-black text-slate-800 mb-2 mt-4 text-center">סיימת!</h2>
+                <div id="summary-trophy" class="mb-4 md:mb-8 flex justify-center"></div>
                 
-                <p class="text-xl text-slate-600 mb-4">אספת בסבב זה:</p>
-                <div class="inline-flex items-center gap-4 bg-yellow-50 p-4 px-8 rounded-full border-4 border-yellow-400 mb-8 shadow-lg">
-                    <span class="text-4xl">💰</span>
-                    <span id="final-session-coins" class="text-5xl font-black text-yellow-600">0</span>
+                <p class="text-lg md:text-xl text-slate-600 mb-4 text-center">אספת בסבב זה:</p>
+                <div class="flex justify-center mb-8">
+                    <div class="inline-flex items-center gap-4 bg-yellow-50 p-4 px-8 rounded-full border-4 border-yellow-400 shadow-lg">
+                        <span class="text-3xl md:text-4xl">💰</span>
+                        <span id="final-session-coins" class="text-4xl md:text-5xl font-black text-yellow-600">0</span>
+                    </div>
                 </div>
                 <div class="flex flex-col gap-3">
-                    <button onclick="selectMode(state.mode)" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-4 rounded-2xl shadow-xl text-xl">
+                    <button onclick="selectMode(state.mode)" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-4 rounded-2xl shadow-xl text-lg md:text-xl">
                         המשך תרגול ↺
                     </button>
-                    <button onclick="openShop()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-black py-4 rounded-2xl shadow-xl text-xl flex items-center justify-center gap-2">
+                    <button onclick="openShop()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-black py-4 rounded-2xl shadow-xl text-lg md:text-xl flex items-center justify-center gap-2">
                         לחנות 🛒
                     </button>
                 </div>
             </div>
 
             <!-- Screen: Shop -->
-            <div id="screen-shop" class="screen w-full">
-                <h2 class="text-2xl font-black text-slate-800 mb-6 mt-4">חנות החיות 🛍️</h2>
-                <div class="flex gap-2 mb-6">
-                    <button onclick="showShopTab('food')" id="tab-food" class="flex-1 py-2 rounded-xl font-bold border-2 border-blue-500 bg-blue-500 text-white transition-all">אוכל 🍎</button>
-                    <button onclick="showShopTab('toys')" id="tab-toys" class="flex-1 py-2 rounded-xl font-bold border-2 border-blue-100 text-blue-400 transition-all">שעשועים 🧸</button>
+            <div id="screen-shop" class="screen w-full relative">
+                <button onclick="goBack('screen-lobby')" class="absolute top-0 right-0 text-slate-400 hover:text-slate-600 p-2 text-sm font-bold">➜ חזור</button>
+                <h2 class="text-2xl md:text-3xl font-black text-slate-800 mb-4 md:mb-6 mt-8 text-center">חנות החיות 🛍️</h2>
+                <div class="flex gap-2 mb-4 md:mb-6">
+                    <button onclick="showShopTab('food')" id="tab-food" class="flex-1 py-2 rounded-xl font-bold border-2 border-blue-500 bg-blue-500 text-white transition-all text-sm md:text-base">אוכל 🍎</button>
+                    <button onclick="showShopTab('toys')" id="tab-toys" class="flex-1 py-2 rounded-xl font-bold border-2 border-blue-100 text-blue-400 transition-all text-sm md:text-base">שעשועים 🧸</button>
                 </div>
                 <div id="shop-items" class="grid grid-cols-2 gap-3 h-[280px] overflow-y-auto p-2 border-2 border-slate-100 rounded-2xl bg-slate-50/50"></div>
             </div>
 
             <!-- Screen: Interaction -->
             <div id="screen-interact" class="screen w-full">
-                <div class="relative py-12 flex flex-col items-center justify-center min-h-[440px]">
-                    <div id="interact-item" class="text-8xl mb-4 z-20 transition-all"></div>
-                    <div id="interact-animal" class="h-40 w-40 flex items-center justify-center text-9xl z-10 mt-8 transition-all"></div>
-                    <div id="interact-mood-text" class="text-xl font-bold text-slate-500 mt-2"></div>
-                    <div id="interact-text" class="mt-4 text-2xl font-black text-indigo-600 opacity-0 transition-opacity">יאמי!</div>
+                <div class="relative py-12 flex flex-col items-center justify-center min-h-[350px] md:min-h-[440px]">
+                    <div id="interact-item" class="text-7xl md:text-8xl mb-4 z-20 transition-all"></div>
+                    <div id="interact-animal" class="h-32 w-32 md:h-40 md:w-40 flex items-center justify-center text-9xl z-10 mt-4 md:mt-8 transition-all"></div>
+                    <div id="interact-mood-text" class="text-lg md:text-xl font-bold text-slate-500 mt-2 text-center"></div>
+                    <div id="interact-text" class="mt-4 text-xl md:text-2xl font-black text-indigo-600 opacity-0 transition-opacity text-center">יאמי!</div>
                 </div>
-                <button id="back-from-interact" onclick="goBack('screen-summary')" class="w-full bg-slate-800 text-white font-black py-4 rounded-2xl shadow-xl text-xl mt-4 opacity-0 pointer-events-none transition-opacity">חזרה</button>
+                <button id="back-from-interact" onclick="goBack('screen-summary')" class="w-full bg-slate-800 text-white font-black py-4 rounded-2xl shadow-xl text-lg md:text-xl mt-4 opacity-0 pointer-events-none transition-opacity">חזרה</button>
             </div>
         </div>
     </div>
@@ -320,17 +338,17 @@
                 { img: '<img src="https://i.postimg.cc/dQX09Zgm/level3.png" class="w-full h-full object-contain" alt="שמח">', label: 'שמח' },
                 { img: '<img src="https://i.postimg.cc/NGV0x2Z6/level4.png" class="w-full h-full object-contain" alt="מאושר">', label: 'מאושר' }
             ],
-            rabbit: [
-                { img: '<img src="https://i.postimg.cc/qgmSwKWV/rabbit-level1.png" class="w-full h-full object-contain grayscale opacity-80" alt="עצוב">', label: 'עצוב' },
-                { img: '<img src="https://i.postimg.cc/V57pgt28/rabbit-level2.png" class="w-full h-full object-contain" alt="רגיל">', label: 'רגיל' },
-                { img: '<img src="https://i.postimg.cc/JtTvxXSw/rabbit-level3.png" class="w-full h-full object-contain" alt="שמח">', label: 'שמח' },
-                { img: '<img src="https://i.postimg.cc/z3d67h41/rabbit-level4.png" class="w-full h-full object-contain" alt="מאושר">', label: 'מאושר' }
-            ],
             cat: [
                 { img: '<img src="https://i.postimg.cc/ZCpgSQCZ/cat-level1.png" class="w-full h-full object-contain grayscale opacity-80" alt="עצוב">', label: 'עצוב' },
                 { img: '<img src="https://i.postimg.cc/vcfjsKcs/cat-level2.png" class="w-full h-full object-contain" alt="רגיל">', label: 'רגיל' },
                 { img: '<img src="https://i.postimg.cc/ppz7HSpt/cat-level3.png" class="w-full h-full object-contain" alt="שמח">', label: 'שמח' },
                 { img: '<img src="https://i.postimg.cc/xcM72Zcn/cat-level4.png" class="w-full h-full object-contain" alt="מאושר">', label: 'מאושר' }
+            ],
+            rabbit: [
+                { img: '<img src="https://i.postimg.cc/qgmSwKWV/rabbit-level1.png" class="w-full h-full object-contain grayscale opacity-80" alt="עצוב">', label: 'עצוב' },
+                { img: '<img src="https://i.postimg.cc/V57pgt28/rabbit-level2.png" class="w-full h-full object-contain" alt="רגיל">', label: 'רגיל' },
+                { img: '<img src="https://i.postimg.cc/JtTvxXSw/rabbit-level3.png" class="w-full h-full object-contain" alt="שמח">', label: 'שמח' },
+                { img: '<img src="https://i.postimg.cc/z3d67h41/rabbit-level4.png" class="w-full h-full object-contain" alt="מאושר">', label: 'מאושר' }
             ]
         };
 
@@ -575,14 +593,11 @@
                 let isMissing = false;
                 if (state.mode === 'missing') isMissing = true;
                 
-                // NEW: Force missing for Comp10 Plus to avoid trivial 10 answers
-                if (isComp10 && exercise.type === 'plus') {
-                    isMissing = true;
-                }
+                // Allow Comp10 PLUS to be regular as well (restored functionality)
+                // Removed the forced isMissing = true block here.
                 
                 state.questionPool.push({ ...exercise, missing: isMissing });
             }
-            
             state.questionPool.sort(() => Math.random() - 0.5);
             saveData();
         }
@@ -736,6 +751,7 @@
             
             state.totalWallet -= item.price;
             
+            // הגדלת הבוסט: כל 10 מטבעות = 25 נקודות מדד
             let boost = (item.price / 10) * 25; 
 
             if (!state.hasPurchased) {
